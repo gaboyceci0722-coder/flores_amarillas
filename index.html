@@ -1,0 +1,1150 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Para Ti 🌻</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --gold: #f5c518;
+        --amber: #e8a500;
+        --deep: #b8730a;
+        --brown: #3d2000;
+        --green: #3d6b34;
+        --green2: #5aaa46;
+      }
+
+      html,
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(
+          ellipse at 60% 30%,
+          #2a1200 0%,
+          #0d0500 100%
+        );
+        font-family: "Cormorant Garamond", serif;
+        padding: 20px;
+      }
+
+      /* ── PETALS ── */
+      .petals {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .petal {
+        position: absolute;
+        top: -40px;
+        animation: fall linear infinite;
+        opacity: 0;
+        user-select: none;
+      }
+      @keyframes fall {
+        0% {
+          transform: translateY(0) rotate(0deg) scale(0.8);
+          opacity: 0;
+        }
+        5% {
+          opacity: 0.65;
+        }
+        95% {
+          opacity: 0.3;
+        }
+        100% {
+          transform: translateY(110vh) rotate(540deg) scale(1.1);
+          opacity: 0;
+        }
+      }
+
+      /* ── SPARKS ── */
+      .sparks {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        overflow: hidden;
+      }
+      .spark {
+        position: absolute;
+        border-radius: 50%;
+        background: var(--gold);
+        animation: sparkFloat var(--d, 7s) var(--dl, 0s) ease-in-out infinite;
+        opacity: 0;
+      }
+      @keyframes sparkFloat {
+        0% {
+          transform: translateY(100vh) scale(0);
+          opacity: 0;
+        }
+        15% {
+          opacity: 0.9;
+        }
+        85% {
+          opacity: 0.3;
+        }
+        100% {
+          transform: translateY(-5vh) scale(2);
+          opacity: 0;
+        }
+      }
+
+      /* ── CARD ── */
+      .card {
+        position: relative;
+        z-index: 10;
+        width: min(520px, 100%);
+        background: linear-gradient(
+          170deg,
+          #fffef5 0%,
+          #fff8d6 55%,
+          #fff0aa 100%
+        );
+        border-radius: clamp(18px, 4vw, 28px);
+        padding: 0 0 clamp(28px, 5vw, 44px);
+        box-shadow:
+          0 0 0 1.5px var(--amber),
+          0 0 0 6px rgba(245, 197, 24, 0.1),
+          0 40px 100px rgba(0, 0, 0, 0.55),
+          inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        animation: cardIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+        overflow: hidden;
+      }
+      @keyframes cardIn {
+        from {
+          opacity: 0;
+          transform: translateY(50px) scale(0.93);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      .card::after {
+        content: "";
+        position: absolute;
+        inset: clamp(8px, 2vw, 14px);
+        border: 1px solid rgba(210, 150, 0, 0.22);
+        border-radius: clamp(12px, 3vw, 18px);
+        pointer-events: none;
+      }
+
+      /* corners */
+      .orn {
+        position: absolute;
+        font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+        opacity: 0.32;
+        animation: ornP 3s ease-in-out infinite;
+      }
+      .orn.tl {
+        top: clamp(14px, 3vw, 22px);
+        left: clamp(14px, 3vw, 22px);
+      }
+      .orn.tr {
+        top: clamp(14px, 3vw, 22px);
+        right: clamp(14px, 3vw, 22px);
+        transform: scaleX(-1);
+      }
+      .orn.bl {
+        bottom: clamp(14px, 3vw, 22px);
+        left: clamp(14px, 3vw, 22px);
+        transform: scaleY(-1);
+      }
+      .orn.br {
+        bottom: clamp(14px, 3vw, 22px);
+        right: clamp(14px, 3vw, 22px);
+        transform: scale(-1);
+      }
+      @keyframes ornP {
+        0%,
+        100% {
+          opacity: 0.18;
+        }
+        50% {
+          opacity: 0.45;
+        }
+      }
+
+      /* ── SCENE ── */
+      .scene {
+        position: relative;
+        width: 100%;
+        height: clamp(180px, 40vw, 260px);
+        overflow: visible;
+      }
+      .scene-bg {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          #fff8c0 0%,
+          #ffe87a 60%,
+          #ffcf40 100%
+        );
+        border-radius: clamp(18px, 4vw, 28px) clamp(18px, 4vw, 28px) 0 0;
+      }
+
+      /* sun */
+      .sun {
+        position: absolute;
+        top: clamp(10px, 3vw, 20px);
+        left: 50%;
+        transform: translateX(-50%);
+        width: clamp(38px, 9vw, 58px);
+        height: clamp(38px, 9vw, 58px);
+        background: radial-gradient(circle, #ffe000 30%, #f5a800 100%);
+        border-radius: 50%;
+        box-shadow: 0 0 30px 12px rgba(255, 210, 0, 0.4);
+        animation: sunP 3s ease-in-out infinite;
+      }
+      @keyframes sunP {
+        0%,
+        100% {
+          box-shadow: 0 0 30px 12px rgba(255, 210, 0, 0.4);
+        }
+        50% {
+          box-shadow: 0 0 52px 24px rgba(255, 210, 0, 0.58);
+        }
+      }
+      .sun::before {
+        content: "";
+        position: absolute;
+        inset: -18px;
+        background: repeating-conic-gradient(
+          rgba(255, 220, 0, 0.35) 0deg 10deg,
+          transparent 10deg 30deg
+        );
+        border-radius: 50%;
+        animation: rayR 12s linear infinite;
+      }
+      @keyframes rayR {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* grass */
+      .grass {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: clamp(28px, 6vw, 45px);
+        background: linear-gradient(180deg, #5aaa46 0%, #3d7030 100%);
+        clip-path: ellipse(55% 100% at 50% 100%);
+      }
+
+      /* field */
+      .field {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: flex-end;
+        width: clamp(260px, 80%, 420px);
+        gap: 0;
+      }
+
+      .fw {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        animation: sway var(--sw, 3s) ease-in-out var(--sd, 0s) infinite;
+        transform-origin: bottom center;
+        flex-shrink: 0;
+      }
+      .fw svg {
+        width: var(--w, 60px);
+        height: auto;
+      }
+      @keyframes sway {
+        0%,
+        100% {
+          transform: rotate(var(--r1, -4deg));
+        }
+        50% {
+          transform: rotate(var(--r2, 4deg));
+        }
+      }
+
+      /* ── BODY ── */
+      .body {
+        padding: clamp(22px, 5vw, 32px) clamp(20px, 6vw, 40px) 0;
+        text-align: center;
+      }
+
+      .eyebrow {
+        font-size: clamp(0.62rem, 1.8vw, 0.75rem);
+        letter-spacing: clamp(2px, 1vw, 4px);
+        text-transform: uppercase;
+        color: var(--amber);
+        font-style: italic;
+        animation: fadeUp 1s 0.6s both;
+      }
+      .title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.7rem, 6vw, 2.7rem);
+        color: var(--brown);
+        line-height: 1.15;
+        margin: clamp(6px, 2vw, 12px) 0 clamp(4px, 1.5vw, 8px);
+        animation: fadeUp 1s 0.8s both;
+      }
+      .title em {
+        font-style: italic;
+        color: var(--deep);
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: clamp(10px, 3vw, 18px) auto;
+        max-width: min(280px, 80%);
+        animation: fadeUp 1s 1s both;
+      }
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          var(--amber),
+          transparent
+        );
+      }
+      .divider span {
+        font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+      }
+
+      .msg {
+        font-size: clamp(0.92rem, 2.6vw, 1.1rem);
+        line-height: 1.9;
+        color: #5a3510;
+        font-style: italic;
+        animation: fadeUp 1s 1.2s both;
+      }
+      .sig {
+        margin-top: clamp(14px, 3vw, 24px);
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        color: var(--deep);
+        font-size: clamp(0.88rem, 2.5vw, 1.05rem);
+        animation: fadeUp 1s 1.4s both;
+      }
+      .row {
+        margin-top: clamp(16px, 3vw, 26px);
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: clamp(2px, 1vw, 5px);
+        animation: fadeUp 1s 1.6s both;
+      }
+      .row span {
+        font-size: clamp(1.1rem, 3.5vw, 1.6rem);
+        display: inline-block;
+        animation: sway var(--s, 3s) ease-in-out var(--d, 0s) infinite;
+        transform-origin: bottom;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ── RESPONSIVE FLOWER SIZES ── */
+      /* The SVGs scale via --w CSS variable set on .fw */
+      @media (max-width: 400px) {
+        .fw.sz-lg {
+          --w: 52px;
+        }
+        .fw.sz-md {
+          --w: 38px;
+        }
+        .fw.sz-sm {
+          --w: 30px;
+        }
+        .fw.sz-xl {
+          --w: 62px;
+        }
+      }
+      @media (min-width: 401px) and (max-width: 520px) {
+        .fw.sz-lg {
+          --w: 60px;
+        }
+        .fw.sz-md {
+          --w: 44px;
+        }
+        .fw.sz-sm {
+          --w: 35px;
+        }
+        .fw.sz-xl {
+          --w: 72px;
+        }
+      }
+      @media (min-width: 521px) {
+        .fw.sz-lg {
+          --w: 70px;
+        }
+        .fw.sz-md {
+          --w: 52px;
+        }
+        .fw.sz-sm {
+          --w: 40px;
+        }
+        .fw.sz-xl {
+          --w: 88px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="petals" id="petals"></div>
+    <div class="sparks" id="sparks"></div>
+
+    <div class="card">
+      <span class="orn tl">🌿</span>
+      <span class="orn tr">🌿</span>
+      <span class="orn bl">✦</span>
+      <span class="orn br">✦</span>
+
+      <!-- SCENE -->
+      <div class="scene">
+        <div class="scene-bg"></div>
+        <div class="sun"></div>
+
+        <div class="field">
+          <!-- 1: pequeña extrema izquierda -->
+          <div
+            class="fw sz-sm"
+            style="
+              --sw: 3s;
+              --sd: 0.8s;
+              --r1: -7deg;
+              --r2: 3deg;
+              align-self: flex-end;
+              margin-right: -6px;
+            "
+          >
+            <svg viewBox="0 0 44 80" fill="none">
+              <rect x="20" y="34" width="4" height="46" rx="2" fill="#3d7030" />
+              <path
+                d="M22 55 Q10 48 8 38"
+                stroke="#5aaa46"
+                stroke-width="2"
+                fill="none"
+              />
+              <ellipse
+                cx="6"
+                cy="36"
+                rx="8"
+                ry="4.5"
+                fill="#5aaa46"
+                transform="rotate(-28 6 36)"
+              />
+              <g transform="translate(22,26)">
+                <ellipse cx="0" cy="-13" rx="4.5" ry="9" fill="#ffdc00" />
+                <ellipse
+                  cx="0"
+                  cy="-13"
+                  rx="4.5"
+                  ry="9"
+                  fill="#f5c518"
+                  transform="rotate(60)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-13"
+                  rx="4.5"
+                  ry="9"
+                  fill="#e8a500"
+                  transform="rotate(120)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-13"
+                  rx="4.5"
+                  ry="9"
+                  fill="#ffdc00"
+                  transform="rotate(180)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-13"
+                  rx="4.5"
+                  ry="9"
+                  fill="#f5c518"
+                  transform="rotate(240)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-13"
+                  rx="4.5"
+                  ry="9"
+                  fill="#e8a500"
+                  transform="rotate(300)"
+                />
+                <circle r="9" fill="#5d3208" />
+                <circle r="5.5" fill="#3e2005" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- 2: alta izquierda -->
+          <div
+            class="fw sz-lg"
+            style="
+              --sw: 3.2s;
+              --sd: 0s;
+              --r1: -5deg;
+              --r2: 4deg;
+              margin-right: -8px;
+            "
+          >
+            <svg viewBox="0 0 70 130" fill="none">
+              <path
+                d="M35 88 Q18 76 14 60"
+                stroke="#5aaa46"
+                stroke-width="2.5"
+                fill="none"
+              />
+              <ellipse
+                cx="12"
+                cy="58"
+                rx="11"
+                ry="6"
+                fill="#5aaa46"
+                transform="rotate(-30 12 58)"
+              />
+              <rect x="32" y="52" width="6" height="78" rx="3" fill="#3d7030" />
+              <g transform="translate(35,40)">
+                <ellipse cx="0" cy="-19" rx="7" ry="14" fill="#f9d100" />
+                <ellipse
+                  cx="0"
+                  cy="-19"
+                  rx="7"
+                  ry="14"
+                  fill="#f5c518"
+                  transform="rotate(45)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-19"
+                  rx="7"
+                  ry="14"
+                  fill="#e8a800"
+                  transform="rotate(90)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-19"
+                  rx="7"
+                  ry="14"
+                  fill="#f9d100"
+                  transform="rotate(135)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-19"
+                  rx="7"
+                  ry="14"
+                  fill="#f5c518"
+                  transform="rotate(180)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-19"
+                  rx="7"
+                  ry="14"
+                  fill="#e8a800"
+                  transform="rotate(225)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-19"
+                  rx="7"
+                  ry="14"
+                  fill="#f9d100"
+                  transform="rotate(270)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-19"
+                  rx="7"
+                  ry="14"
+                  fill="#f5c518"
+                  transform="rotate(315)"
+                />
+                <circle r="13" fill="#6b3a08" />
+                <circle r="8" fill="#4d2806" />
+                <circle cx="0" cy="-3" r="1.8" fill="#9a6a20" />
+                <circle cx="3" cy="2" r="1.8" fill="#8a5a18" />
+                <circle cx="-3" cy="2" r="1.8" fill="#9a6a20" />
+                <circle cx="0" cy="5" r="1.8" fill="#8a5a18" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- 3: media izquierda baja -->
+          <div
+            class="fw sz-md"
+            style="
+              --sw: 2.7s;
+              --sd: 0.3s;
+              --r1: -6deg;
+              --r2: 3deg;
+              margin-right: 4px;
+              align-self: flex-end;
+            "
+          >
+            <svg viewBox="0 0 52 96" fill="none">
+              <path
+                d="M26 66 Q12 57 9 44"
+                stroke="#5aaa46"
+                stroke-width="2"
+                fill="none"
+              />
+              <ellipse
+                cx="7"
+                cy="42"
+                rx="9"
+                ry="5"
+                fill="#5aaa46"
+                transform="rotate(-25 7 42)"
+              />
+              <rect
+                x="23"
+                y="38"
+                width="5"
+                height="58"
+                rx="2.5"
+                fill="#3d7030"
+              />
+              <g transform="translate(25.5,30)">
+                <ellipse cx="0" cy="-15" rx="5.5" ry="11" fill="#ffdc00" />
+                <ellipse
+                  cx="0"
+                  cy="-15"
+                  rx="5.5"
+                  ry="11"
+                  fill="#f5c518"
+                  transform="rotate(60)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-15"
+                  rx="5.5"
+                  ry="11"
+                  fill="#e8a500"
+                  transform="rotate(120)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-15"
+                  rx="5.5"
+                  ry="11"
+                  fill="#ffdc00"
+                  transform="rotate(180)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-15"
+                  rx="5.5"
+                  ry="11"
+                  fill="#f5c518"
+                  transform="rotate(240)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-15"
+                  rx="5.5"
+                  ry="11"
+                  fill="#e8a500"
+                  transform="rotate(300)"
+                />
+                <circle r="11" fill="#5d3208" />
+                <circle r="7" fill="#3e2005" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- 4: CENTRAL GIGANTE -->
+          <div
+            class="fw sz-xl"
+            style="--sw: 3.5s; --sd: 0.1s; --r1: -4deg; --r2: 5deg"
+          >
+            <svg viewBox="0 0 90 152" fill="none">
+              <path
+                d="M45 108 Q24 92 18 74"
+                stroke="#5aaa46"
+                stroke-width="3"
+                fill="none"
+              />
+              <ellipse
+                cx="15"
+                cy="72"
+                rx="13"
+                ry="7"
+                fill="#5aaa46"
+                transform="rotate(-30 15 72)"
+              />
+              <path
+                d="M45 102 Q62 88 67 72"
+                stroke="#5aaa46"
+                stroke-width="3"
+                fill="none"
+              />
+              <ellipse
+                cx="69"
+                cy="70"
+                rx="13"
+                ry="7"
+                fill="#5aaa46"
+                transform="rotate(30 69 70)"
+              />
+              <rect x="41" y="58" width="8" height="94" rx="4" fill="#3d7030" />
+              <g transform="translate(45,46)">
+                <ellipse cx="0" cy="-23" rx="8.5" ry="17" fill="#ffe500" />
+                <ellipse
+                  cx="0"
+                  cy="-23"
+                  rx="8.5"
+                  ry="17"
+                  fill="#f9d100"
+                  transform="rotate(30)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-23"
+                  rx="8.5"
+                  ry="17"
+                  fill="#e8a800"
+                  transform="rotate(60)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-23"
+                  rx="8.5"
+                  ry="17"
+                  fill="#ffe500"
+                  transform="rotate(90)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-23"
+                  rx="8.5"
+                  ry="17"
+                  fill="#f9d100"
+                  transform="rotate(120)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-23"
+                  rx="8.5"
+                  ry="17"
+                  fill="#e8a800"
+                  transform="rotate(150)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-23"
+                  rx="8.5"
+                  ry="17"
+                  fill="#ffe500"
+                  transform="rotate(180)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-23"
+                  rx="8.5"
+                  ry="17"
+                  fill="#f9d100"
+                  transform="rotate(210)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-23"
+                  rx="8.5"
+                  ry="17"
+                  fill="#e8a800"
+                  transform="rotate(240)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-23"
+                  rx="8.5"
+                  ry="17"
+                  fill="#ffe500"
+                  transform="rotate(270)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-23"
+                  rx="8.5"
+                  ry="17"
+                  fill="#f9d100"
+                  transform="rotate(300)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-23"
+                  rx="8.5"
+                  ry="17"
+                  fill="#e8a800"
+                  transform="rotate(330)"
+                />
+                <circle r="18" fill="#7a4510" />
+                <circle r="12" fill="#562f08" />
+                <circle cx="0" cy="-5" r="2.2" fill="#9a6a20" />
+                <circle cx="4" cy="-2" r="2.2" fill="#8a5a18" />
+                <circle cx="4" cy=" 3" r="2.2" fill="#9a6a20" />
+                <circle cx="0" cy=" 6" r="2.2" fill="#8a5a18" />
+                <circle cx="-4" cy=" 3" r="2.2" fill="#9a6a20" />
+                <circle cx="-4" cy="-2" r="2.2" fill="#8a5a18" />
+                <circle cx="0" cy=" 0" r="2.5" fill="#b0802a" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- 5: media derecha baja -->
+          <div
+            class="fw sz-md"
+            style="
+              --sw: 3s;
+              --sd: 0.5s;
+              --r1: -3deg;
+              --r2: 6deg;
+              margin-left: 4px;
+              align-self: flex-end;
+            "
+          >
+            <svg viewBox="0 0 52 96" fill="none">
+              <path
+                d="M26 66 Q38 56 41 43"
+                stroke="#5aaa46"
+                stroke-width="2"
+                fill="none"
+              />
+              <ellipse
+                cx="43"
+                cy="41"
+                rx="9"
+                ry="5"
+                fill="#5aaa46"
+                transform="rotate(25 43 41)"
+              />
+              <rect
+                x="24"
+                y="38"
+                width="5"
+                height="58"
+                rx="2.5"
+                fill="#3d7030"
+              />
+              <g transform="translate(26.5,30)">
+                <ellipse cx="0" cy="-15" rx="5.5" ry="11" fill="#ffdc00" />
+                <ellipse
+                  cx="0"
+                  cy="-15"
+                  rx="5.5"
+                  ry="11"
+                  fill="#f5c518"
+                  transform="rotate(60)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-15"
+                  rx="5.5"
+                  ry="11"
+                  fill="#dda000"
+                  transform="rotate(120)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-15"
+                  rx="5.5"
+                  ry="11"
+                  fill="#ffdc00"
+                  transform="rotate(180)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-15"
+                  rx="5.5"
+                  ry="11"
+                  fill="#f5c518"
+                  transform="rotate(240)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-15"
+                  rx="5.5"
+                  ry="11"
+                  fill="#dda000"
+                  transform="rotate(300)"
+                />
+                <circle r="11" fill="#5d3208" />
+                <circle r="7" fill="#3e2005" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- 6: alta derecha -->
+          <div
+            class="fw sz-lg"
+            style="
+              --sw: 2.9s;
+              --sd: 0.6s;
+              --r1: -4deg;
+              --r2: 5deg;
+              margin-left: -8px;
+            "
+          >
+            <svg viewBox="0 0 70 130" fill="none">
+              <path
+                d="M35 88 Q50 76 54 62"
+                stroke="#5aaa46"
+                stroke-width="2.5"
+                fill="none"
+              />
+              <ellipse
+                cx="56"
+                cy="60"
+                rx="11"
+                ry="6"
+                fill="#5aaa46"
+                transform="rotate(30 56 60)"
+              />
+              <rect x="32" y="52" width="6" height="78" rx="3" fill="#3d7030" />
+              <g transform="translate(35,40)">
+                <ellipse cx="0" cy="-19" rx="7" ry="14" fill="#ffe500" />
+                <ellipse
+                  cx="0"
+                  cy="-19"
+                  rx="7"
+                  ry="14"
+                  fill="#f5c518"
+                  transform="rotate(45)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-19"
+                  rx="7"
+                  ry="14"
+                  fill="#dda000"
+                  transform="rotate(90)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-19"
+                  rx="7"
+                  ry="14"
+                  fill="#ffe500"
+                  transform="rotate(135)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-19"
+                  rx="7"
+                  ry="14"
+                  fill="#f5c518"
+                  transform="rotate(180)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-19"
+                  rx="7"
+                  ry="14"
+                  fill="#dda000"
+                  transform="rotate(225)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-19"
+                  rx="7"
+                  ry="14"
+                  fill="#ffe500"
+                  transform="rotate(270)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-19"
+                  rx="7"
+                  ry="14"
+                  fill="#f5c518"
+                  transform="rotate(315)"
+                />
+                <circle r="13" fill="#6b3a08" />
+                <circle r="8" fill="#4d2806" />
+                <circle cx="0" cy="-3" r="1.8" fill="#9a6a20" />
+                <circle cx="3" cy="2" r="1.8" fill="#8a5a18" />
+                <circle cx="-3" cy="2" r="1.8" fill="#9a6a20" />
+                <circle cx="0" cy="5" r="1.8" fill="#8a5a18" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- 7: pequeña extrema derecha -->
+          <div
+            class="fw sz-sm"
+            style="
+              --sw: 3.4s;
+              --sd: 1s;
+              --r1: -3deg;
+              --r2: 7deg;
+              align-self: flex-end;
+              margin-left: -6px;
+            "
+          >
+            <svg viewBox="0 0 44 80" fill="none">
+              <rect x="20" y="34" width="4" height="46" rx="2" fill="#3d7030" />
+              <path
+                d="M22 54 Q33 47 35 37"
+                stroke="#5aaa46"
+                stroke-width="2"
+                fill="none"
+              />
+              <ellipse
+                cx="37"
+                cy="35"
+                rx="8"
+                ry="4.5"
+                fill="#5aaa46"
+                transform="rotate(28 37 35)"
+              />
+              <g transform="translate(22,26)">
+                <ellipse cx="0" cy="-13" rx="4.5" ry="9" fill="#f9d100" />
+                <ellipse
+                  cx="0"
+                  cy="-13"
+                  rx="4.5"
+                  ry="9"
+                  fill="#f5c518"
+                  transform="rotate(60)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-13"
+                  rx="4.5"
+                  ry="9"
+                  fill="#dda000"
+                  transform="rotate(120)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-13"
+                  rx="4.5"
+                  ry="9"
+                  fill="#f9d100"
+                  transform="rotate(180)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-13"
+                  rx="4.5"
+                  ry="9"
+                  fill="#f5c518"
+                  transform="rotate(240)"
+                />
+                <ellipse
+                  cx="0"
+                  cy="-13"
+                  rx="4.5"
+                  ry="9"
+                  fill="#dda000"
+                  transform="rotate(300)"
+                />
+                <circle r="9" fill="#5d3208" />
+                <circle r="5.5" fill="#3e2005" />
+              </g>
+            </svg>
+          </div>
+        </div>
+        <!-- /field -->
+        <div class="grass"></div>
+      </div>
+      <div class="body">
+        <p class="eyebrow">✦ con todo mi amor ✦</p>
+
+        <h1 class="title">Para Ti,<br /><em>Mi BB</em></h1>
+
+        <div class="divider"><span>🌻</span></div>
+
+        <p class="msg">
+          Por ser la luz que ilumina mis días nublados,<br />
+          Por ser esa sonrisa que me derrite el corazón,<br />
+          Por ser esa flor que da color a mi vida,<br />
+          Por ser mi sol en los días grises,<br />
+          Por ser mi alegría en los momentos tristes,<br />
+          Por ser mi compañera de aventuras,<br />
+          Por ser mi confidente y mi apoyo incondicional,<br />
+          Por ser mi amor eterno, mi todo.
+        </p>
+
+        <p class="sig">
+          Por ser eso y mas Gracias mi flor que da color a mi vida 🌻
+        </p>
+
+        <div class="row">
+          <span style="--s: 2.6s; --d: 0s">🌻</span>
+          <span style="--s: 3.1s; --d: 0.2s">🌼</span>
+          <span style="--s: 2.8s; --d: 0.1s">🌻</span>
+          <span style="--s: 3.3s; --d: 0.4s">🌼</span>
+          <span style="--s: 2.5s; --d: 0.3s">🌻</span>
+          <span style="--s: 3s; --d: 0.5s">🌼</span>
+          <span style="--s: 2.7s; --d: 0.2s">🌻</span>
+          <span style="--s: 3.2s; --d: 0.6s">🌼</span>
+          <span style="--s: 2.9s; --d: 0.3s">🌻</span>
+        </div>
+      </div>
+    </div>
+    <!-- /card -->
+
+    <script>
+      // petal rain
+      const pe = document.getElementById("petals");
+      ["🌸", "🌼", "✨", "💛", "⭐", "🌻"].forEach((e) => {
+        for (let j = 0; j < 5; j++) {
+          const p = document.createElement("div");
+          p.className = "petal";
+          p.textContent = e;
+          p.style.cssText = `left:${Math.random() * 100}%;animation-duration:${9 + Math.random() * 10}s;animation-delay:${Math.random() * 14}s;font-size:${0.6 + Math.random() * 0.95}rem;`;
+          pe.appendChild(p);
+        }
+      });
+      // sparks
+      const se = document.getElementById("sparks");
+      for (let i = 0; i < 32; i++) {
+        const s = document.createElement("div");
+        s.className = "spark";
+        const sz = 2 + Math.random() * 5;
+        s.style.cssText = `left:${Math.random() * 100}%;width:${sz}px;height:${sz}px;--d:${6 + Math.random() * 8}s;--dl:${Math.random() * 10}s;`;
+        se.appendChild(s);
+      }
+    </script>
+  </body>
+</html>
